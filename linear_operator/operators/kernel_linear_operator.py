@@ -195,8 +195,8 @@ class KernelLinearOperator(LinearOperator):
         # NOTE: we must explicitly call requires_grad on each of these arguments
         # for the automatic _bilinear_derivative to work in torch.autograd.Functions
         if len(batch_broadcast_shape):  # Otherwise all tensors are non-batch, and we don't need to expand
-            x1 = x1.expand(*batch_broadcast_shape, *x1.shape[-2:]).contiguous().requires_grad_(x1.requires_grad)
-            x2 = x2.expand(*batch_broadcast_shape, *x2.shape[-2:]).contiguous().requires_grad_(x2.requires_grad)
+            x1 = x1.contiguous().requires_grad_(x1.requires_grad)
+            x2 = x2.contiguous().requires_grad_(x2.requires_grad)
             tensor_params = {
                 name: val.expand(*batch_broadcast_shape, *param_nonbatch_shapes[name]).requires_grad_(val.requires_grad)
                 for name, val in tensor_params.items()
